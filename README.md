@@ -6,7 +6,7 @@ A set of [Agent Skills](https://agentskills.io/) that give coding agents **IDE-g
 
 ## What's included
 
-Three skills work across every Rider-supported language, one locates existing C# tests, and three are focused on Unreal Engine C++.
+Three skills work across every Rider-supported language, one locates existing C# tests, two cover dotTrace profiling, and three are focused on Unreal Engine C++.
 
 ### General — any Rider solution
 
@@ -23,6 +23,13 @@ All three cover .NET/C#, F#, VB, C++, Unity, Unreal Engine, XAML, Razor, and oth
 | Skill | Purpose |
 | --- | --- |
 | [`finding-tests`](skills/finding-tests/SKILL.md) | Locate existing tests for a C# class or method using Rider's test coverage data before adding or editing tests. |
+
+### dotTrace performance profiling
+
+| Skill | Purpose |
+| --- | --- |
+| [`dottrace-capture`](skills/dottrace-capture/SKILL.md) | Capture a fresh .NET performance snapshot through Rider MCP. Capture is free and does not require a dotUltimate entitlement. |
+| [`dottrace-analyze`](skills/dottrace-analyze/SKILL.md) | Analyze an explicitly supplied dotTrace snapshot through Rider MCP. Analysis requires a dotUltimate entitlement; installing the skill does not grant access to the licensed tools. |
 
 ### Unreal Engine C++ — requires a `.uproject`
 
@@ -90,6 +97,8 @@ For agents without plugin support, copy or symlink individual skill folders from
 Issues and pull requests are welcome — improvements to workflows, reference contracts, and coverage of additional Rider languages and UE frameworks.
 
 The `Validate` workflow checks every pull request: skill frontmatter against the Agent Skills specification, the plugin manifests, local Markdown links, and each skill's `metadata.json`. When you change a skill, raise its `version` and set the `hash` that `python3 .github/scripts/check_skill_metadata.py` prints.
+
+A bot keeps this repository in sync with the Rider sources at JetBrains in both directions. Its commits end with a `GitOrigin-RevId` line.
 
 ## License
 
